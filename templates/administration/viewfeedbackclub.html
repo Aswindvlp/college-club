@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>View Feedback</title>
+<style>
+body{font-family:Segoe UI;background:#f3f4f6;padding:30px;}
+h2{color:#16a34a;}
+table{width:100%;border-collapse:collapse;background:#fff;}
+th,td{padding:12px;border-bottom:1px solid #e5e7eb; text-align:center;}
+th{background:#f0fdf4;}
+</style>
+</head>
+<body>
+
+<h2>View Feedback</h2>
+
+<table>
+     {% for i in fdb %}
+<tr>
+<th>Student</th>
+<th>Feedback</th>
+</tr>
+<tr>
+<td>{{i.Studentid.fullname}}</td>
+<td>{{i.Feedback}}</td>
+</tr>
+{% endfor %}
+</table>
+</body>
+</html>

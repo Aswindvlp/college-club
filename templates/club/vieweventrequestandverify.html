@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Event Requests</title>
+<style>
+body{font-family:Segoe UI;background:#f3f4f6;padding:30px;}
+h2{color:#1e40af;}
+table{width:100%;background:#fff;border-collapse:collapse;}
+th,td{padding:12px;border-bottom:1px solid #e5e7eb;text-align:center;}
+a{padding:6px 10px;border:none;border-radius:4px;text-decoration:none;}
+.approve{background:#16a34a;color:#fff;}
+.reject{background:#dc2626;color:#fff;} 
+</style>
+</head>
+<body> 
+
+<h2>Event Requests</h2>
+
+<table>
+<tr>
+    <th>Event</th>
+    <th>Student</th>
+    <th>Date</th>
+    <th>Action</th>
+</tr>
+
+{% for i in form %}
+<tr>
+    <td>{{ i.Eventid.Eventname }}</td>
+    <td>{{i.user_id.fullname}}</td>
+    <td>{{ i.date }}</td>
+    <td>
+        {% if i.Status == "pending" %}
+            <a class="approve" href="/Approveevent/{{ i.id }}">Approve</a>
+            <a class="reject" href="/Rejectevent/{{ i.id }}" onclick="return confirm('Are you sure to reject?')">Reject</a>
+
+        {% elif i.Status == "Approved" %}
+            <a class="reject" href="/Rejectevent/{{ i.id }}" onclick="return confirm('Are you sure to reject?')">Reject</a>
+
+        {% elif i.Status == "rejected" %}
+            <a class="approve" href="/Approveevent/{{ i.id }}">Approve</a>
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>

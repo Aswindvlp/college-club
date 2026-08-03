@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>View Complaints</title>
+<style>
+body{
+    font-family:Segoe UI;
+    background:#f3f4f6;
+    padding:30px;
+}
+h2{
+    color:#dc2626;
+}
+table{
+    width:100%;
+    background:#fff;
+    border-collapse:collapse;
+}
+th,td{
+    padding:12px;
+    border-bottom:1px solid #e5e7eb;
+    text-align:center;
+}
+th{
+    background:#fef2f2;
+}
+.pending{
+    color:#f59e0b;
+    font-weight:600;
+}
+.reply{
+    color:#16a34a;
+    font-weight:500;
+}
+</style>
+</head>
+<body>
+
+<h2>View Complaints</h2>
+
+<table>
+<tr>
+    <th>Student</th>
+    <th>Issue</th>
+    <th>Reply Status</th>
+</tr>
+
+{% for i in cvc %}
+<tr>
+    <td>{{ i.Studentid.fullname }}</td>
+    <td>{{ i.Complaint }}</td>
+    <td>
+        {% if i.Replay %}
+            <span class="reply">{{ i.Replay }}</span>
+        {% else %}
+            <span class="pending">Pending</span>
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>

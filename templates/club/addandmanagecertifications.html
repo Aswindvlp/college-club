@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Certificate</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        body{
+            background:#f3f4f6;
+            font-family:'Georgia', serif;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            padding:40px 20px;
+        }
+
+        h2{
+            margin-bottom:20px;
+        }
+
+        .certificate-container{
+            background:white;
+            padding:50px;
+            width:900px;
+            max-width:100%;
+            border:10px solid #d4af37;
+            position:relative;
+            box-shadow:0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .certificate-container::before{
+            content:"";
+            position:absolute;
+            top:20px;
+            left:20px;
+            right:20px;
+            bottom:20px;
+            border:3px solid #d4af37;
+        }
+
+        .certificate-content{
+            text-align:center;
+            position:relative;
+            z-index:2;
+        }
+
+        .title{
+            font-size:42px;
+            font-weight:bold;
+            letter-spacing:3px;
+            margin-bottom:20px;
+            color:#1e3a8a;
+        }
+
+        .subtitle{
+            font-size:18px;
+            margin-bottom:15px;
+        }
+
+        .student-name{
+            font-size:32px;
+            font-weight:bold;
+            margin:20px 0;
+            color:#b45309;
+            text-transform:uppercase;
+        }
+
+        .position{
+            font-size:24px;
+            font-weight:bold;
+            margin:15px 0;
+        }
+
+        .event-name{
+            font-size:22px;
+            margin:10px 0;
+            font-style:italic;
+        }
+
+        .date{
+            margin-top:20px;
+            font-size:16px;
+        }
+
+        .signature-section{
+            margin-top:60px;
+            display:flex;
+            justify-content:space-between;
+        }
+
+        .signature{
+            text-align:center;
+        }
+
+        .line{
+            width:200px;
+            border-top:1px solid black;
+            margin-bottom:5px;
+        }
+
+        .btn{
+            margin-top:30px;
+            padding:12px 30px;
+            background:#2563eb;
+            color:white;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+            font-size:15px;
+        }
+
+        .btn:hover{
+            background:#1e40af;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Generate Certificate</h2>
+
+<form method="post" enctype="multipart/form-data" id="certificateForm">
+    {% csrf_token %}
+
+    <div id="cert" class="certificate-container">
+
+        <div class="certificate-content">
+
+            <div class="title">CERTIFICATE OF ACHIEVEMENT</div>
+
+            <div class="subtitle">
+                This certificate is proudly presented to
+            </div>
+
+            <!-- ✅ STUDENT NAME -->
+            <div class="student-name">
+                {{ winner.Student_id.fullname }}
+            </div>
+
+            <div class="subtitle">
+                For securing
+            </div>
+
+            <!-- ✅ POSITION -->
+            <div class="position">
+                {{ winner.position }}
+            </div>
+
+            <div class="subtitle">
+                In the event
+            </div>
+
+            <!-- ✅ EVENT NAME -->
+            <div class="event-name">
+                {{ winner.Eventid.Eventname }}
+            </div>
+
+            <!-- ✅ DATE -->
+            <div class="date">
+                Date: {{ winner.Eventid.Date }}
+            </div>
+
+            <div class="signature-section">
+                <div class="signature">
+                    <div class="line"></div>
+                    Coordinator
+                </div>
+
+                <div class="signature">
+                    <div class="line"></div>
+                    Club Head
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <button type="button" class="btn" onclick="saveCertificate()">
+        Save Certificate
+    </button>
+
+</form>
+
+<script>
+async function saveCertificate() {
+
+    const certificate = document.getElementById("cert");
+
+    const canvas = await html2canvas(certificate, {scale:2});
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+
+    const formData = new FormData();
+    formData.append("certificate_image", blob, "certificate.png");
+
+    await fetch("", {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": "{{ csrf_token }}"
+        },
+        body: formData
+    });
+
+    alert("Certificate Saved Successfully!");
+    window.location.href = "{% url 'winners' %}";
+}
+</script>
+
+</body>
+</html>

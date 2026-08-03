@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Event Winners</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#1e3a8a,#2563eb);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+}
+
+.container{
+    width:100%;
+    max-width:1100px;
+    background:#ffffff;
+    border-radius:15px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+    overflow:hidden;
+}
+
+.header{
+    background:linear-gradient(90deg,#1e40af,#2563eb);
+    color:white;
+    padding:25px;
+    font-size:22px;
+    font-weight:600;
+    letter-spacing:1px;
+    text-align:center;
+}
+
+.content{
+    padding:30px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    margin-bottom:25px;
+}
+
+label{
+    font-size:13px;
+    font-weight:600;
+    color:#374151;
+    margin-bottom:5px;
+    display:block;
+}
+
+select,input{
+    width:100%;
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #e5e7eb;
+    font-size:14px;
+    background:#f9fafb;
+}
+
+select:focus,input:focus{
+    border-color:#2563eb;
+    outline:none;
+    background:white;
+}
+
+.submit-btn{
+    padding:12px 25px;
+    border:none;
+    border-radius:8px;
+    background:#2563eb;
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+    margin-bottom:30px;
+}
+
+.submit-btn:hover{
+    background:#1e40af;
+}
+
+.table-section{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#f1f5f9;
+    padding:15px;
+    text-align:left;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    color:#374151;
+}
+
+td{
+    padding:14px;
+    border-bottom:1px solid #e5e7eb;
+    font-size:14px;
+    color:#374151;
+}
+
+tr:hover{
+    background:#f9fafb;
+}
+
+.badge{
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.first{ background:#d1fae5; color:#065f46; }
+.second{ background:#e0f2fe; color:#075985; }
+.third{ background:#fef3c7; color:#92400e; }
+
+.view-cert-btn{
+    padding:6px 12px;
+    border:none;
+    border-radius:6px;
+    background:#10b981;
+    color:white;
+    font-size:12px;
+    text-decoration:none;
+}
+
+.view-cert-btn:hover{
+    background:#059669;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        🏆 Event Winners Management
+    </div>
+
+    <div class="content">
+
+        <!-- Add Winner Form -->
+       <form method="post">
+    {% csrf_token %}
+
+    <div class="form-grid">
+        <div>
+            <label>Student Name</label>
+            <select name="Student_id" required>
+                <option value="">Select Student</option>
+                {% for i in ep %}
+                    <!-- FIXED HERE -->
+                    <option value="{{ i.user_id.id }}">
+                        {{ i.user_id.fullname }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label>Event Name</label>
+            <select name="Eventid" required>
+                <option value="">Select Event</option>
+                {% for i in d %}
+                    <option value="{{ i.id }}">
+                        {{ i.Eventname }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label>Position</label>
+            <select name="position" required>
+                <option value="">Select Position</option>
+                <option value="1st">1st</option>
+                <option value="2nd">2nd</option>
+                <option value="3rd">3rd</option>
+            </select>
+        </div>
+    </div>
+
+    <button type="submit" class="submit-btn">Add Winner</button>
+</form>
+
+        <!-- Winner List -->
+        <div class="table-section">
+            <h2 style="margin-bottom:15px;">Winner List</h2>
+
+            <table>
+                <tr>
+                    <th>Student</th>
+                    <th>Event</th>
+                    <th>Position</th>
+                    <th>Certificate</th>
+                </tr>
+
+                {% for i in win  %}
+                <tr>
+                    <td>{{i.Student_id.fullname}}</td>
+                    <td>{{i.Eventid.Eventname}}</td>
+                    <td>
+                        {% if i.position == "1st" %}
+                            <span class="badge first">1st</span>
+                        {% elif i.position == "2nd" %}
+                            <span class="badge second">2nd</span>
+                        {% else %}
+                            <span class="badge third">3rd</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'certificates' i.id %}" class="view-cert-btn">
+                            Add Certificate
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </table>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

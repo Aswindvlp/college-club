@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Complaints</title>
+
+    <!-- INTERNAL CSS -->
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#eef2f5;
+            margin:0;
+            padding:0;
+        }
+
+        .container{
+            width:90%;
+            margin:40px auto;
+            background:#ffffff;
+            padding:20px;
+            border-radius:8px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:20px;
+            color:#2c3e50;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        th, td{
+            border:1px solid #ccc;
+            padding:10px;
+            text-align:center;
+            font-size:14px;
+        }
+
+        th{
+            background:#34495e;
+            color:#ffffff;
+        }
+
+        tr:nth-child(even){
+            background:#f9f9f9;
+        }
+
+        textarea{
+            width:95%;
+            height:60px;
+            padding:6px;
+            border:1px solid #ccc;
+            border-radius:4px;
+            resize:none;
+            font-size:13px;
+        }
+
+        .reply-btn{
+            background:#27ae60;
+            color:#ffffff;
+            padding:6px 12px;
+            border:none;
+            border-radius:4px;
+            cursor:pointer;
+            font-size:13px;
+        }
+
+        .reply-btn:hover{
+            background:#219150;
+        }
+
+        .status-open{
+            color:#e74c3c;
+            font-weight:bold;
+        }
+
+        .status-closed{
+            color:#27ae60;
+            font-weight:bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>View Complaints & Send Reply</h2>
+
+    <table>
+        <thead>
+            <tr>
+               
+                <th>Student Name</th>
+                <th>Complaint</th>
+                <th>Reply</th>
+            </tr>
+             {%for i in complaint %}
+            <tr>
+                <td>{{i.Studentid.fullname}}</td>
+                <td>{{i.Complaint}}</td>
+                {% if i.Replay %}
+                <td>{{i.Replay}}</td>
+                {% else %}
+                <td>
+                    <form action="/Replayview/{{i.id}}" method="post">
+                        {% csrf_token %}
+                    <textarea name="Replay" placeholder="Type reply..."></textarea>
+                   <button class="reply-btn">Send</button></form>
+                </td>
+
+                 {% endif %}
+                
+            </tr>
+            {% endfor %}
+        
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
+  

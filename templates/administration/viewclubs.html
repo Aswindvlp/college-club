@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>View Clubs</title>
+
+<style>
+
+/* ===== RESET ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins","Segoe UI",sans-serif;
+}
+
+/* ===== BODY ===== */
+body{
+    background:linear-gradient(135deg,#f1f5f9,#e0e7ff);
+    padding:40px;
+}
+
+/* ===== PAGE WRAPPER ===== */
+.page{
+    max-width:1200px;
+    margin:auto;
+}
+
+/* ===== HEADER ===== */
+.page-header{
+    background:#1e3a8a;
+    color:#fff;
+    padding:20px 30px;
+    border-radius:12px 12px 0 0;
+}
+
+.page-header h2{
+    font-size:24px;
+    font-weight:600;
+}
+
+.page-header p{
+    font-size:14px;
+    margin-top:5px;
+    opacity:0.9;
+}
+
+/* ===== TABLE CONTAINER ===== */
+.table-box{
+    background:#fff;
+    padding:25px;
+    border-radius:0 0 12px 12px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.08);
+    overflow-x:auto;
+}
+
+/* ===== TABLE ===== */
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:700px;
+}
+
+thead{
+    background:#1e40af;
+    color:#fff;
+}
+
+th{
+    padding:14px;
+    text-align:left;
+    font-size:14px;
+    font-weight:600;
+}
+
+td{
+    padding:14px;
+    font-size:14px;
+    border-bottom:1px solid #e5e7eb;
+    color:#374151;
+}
+
+/* Hover effect */
+tbody tr:hover{
+    background:#f3f4f6;
+}
+
+/* ===== STATUS BADGE ===== */
+.status{
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:600;
+    display:inline-block;
+}
+
+.status.active{
+    background:#dcfce7;
+    color:#166534;
+}
+
+.status.inactive{
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+/* ===== BUTTON ===== */
+.view-btn{
+    padding:7px 14px;
+    background:#2563eb;
+    color:#fff;
+    border:none;
+    border-radius:6px;
+    font-size:13px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.view-btn:hover{
+    background:#1e40af;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+    body{
+        padding:20px;
+    }
+    .page-header h2{
+        font-size:20px;
+    }
+}
+
+</style>
+</head>
+{% extends 'administration/adminhome.html' %}  
+{% block body %}
+<body>
+
+<div class="page">
+
+    <!-- HEADER -->
+    <div class="page-header">
+        <h2>View Clubs</h2>
+        <p>Official list of student clubs and coordinators</p>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-box">
+        <form method="post">
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Club Name</th>
+                    <th>Club Member</th>
+                    <th>Department</th>
+                    <th>Year</th>
+                    <th>Reg NO</th>
+                    <th>Email</th>
+                    <th>Ph NO</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for i in club %}
+                <tr>
+                    <td>{{ i.Clubname }}</td>
+                    <td>{{ i.fullname }}</td>
+                    <td>{{ i.Department }}</td>
+                    <td>{{ i.Year }}</td>
+                    <td>{{ i.Regno }}</td>
+                    <td>{{ i.email }}</td>
+                    <td>{{ i.Phno }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+        </form>
+    </div>
+
+</div>
+
+</body>
+{% endblock %}
+</html>

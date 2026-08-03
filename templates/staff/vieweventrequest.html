@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Event Requests</title>
+<style>
+body{font-family:Segoe UI;background:#f3f4f6;padding:30px;}
+h2{color:#1e40af;}
+table{width:100%;background:#fff;border-collapse:collapse;}
+th,td{padding:12px;border-bottom:1px solid #e5e7eb;text-align:center;}
+th{background:#f9fafb;}
+button{padding:6px 10px;border:none;border-radius:4px;}
+.approve{background:#16a34a;color:#fff;}
+.reject{background:#dc2626;color:#fff;}
+</style>
+</head>
+<body>
+
+<h2>Event Requests</h2>
+<table>
+<tr>
+    <th>Event</th>
+    <th>Date</th>
+    <th>Status</th>
+    <th>Description</th>
+</tr>
+{% for i in erv  %}
+<tr>
+<td>{{i.Eventid.Eventname}}</td>
+<td>{{i.Eventid.Date}}</td>
+<td>{{i.Status}}</td>
+<td>{{i.Eventid.Description}}</td>
+</tr>
+{%endfor%}
+</table>
+
+</body>
+</html>

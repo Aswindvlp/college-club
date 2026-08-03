@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Edit Event | Club Panel</title>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+:root{
+    --bg:#f1f5f9;
+    --card:#ffffff;
+    --primary:#2563eb;
+    --primary-dark:#1e40af;
+    --border:#e5e7eb;
+    --text:#1f2937;
+    --muted:#6b7280;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Inter","Segoe UI",Arial,sans-serif;
+}
+
+body{
+    background:var(--bg);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* ================= CONTAINER ================= */
+.container{
+    width:100%;
+    max-width:720px;
+    padding:20px;
+}
+
+/* ================= CARD ================= */
+.card{
+    background:var(--card);
+    border-radius:16px;
+    padding:36px;
+    border:1px solid var(--border);
+    box-shadow:0 30px 60px rgba(15,23,42,.12);
+}
+
+/* ================= HEADER ================= */
+.card-header{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:28px;
+}
+
+.icon-box{
+    width:52px;
+    height:52px;
+    border-radius:14px;
+    background:linear-gradient(135deg,var(--primary),#60a5fa);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+}
+
+.card-header h2{
+    font-size:24px;
+    color:var(--text);
+}
+
+.card-header p{
+    font-size:14px;
+    color:var(--muted);
+}
+
+/* ================= FORM GRID ================= */
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+}
+
+/* FULL WIDTH */
+.full{
+    grid-column:1 / -1;
+}
+
+/* ================= INPUTS ================= */
+label{
+    display:block;
+    font-size:14px;
+    color:var(--muted);
+    margin-bottom:6px;
+}
+
+input, textarea{
+    width:100%;
+    padding:12px 14px;
+    border-radius:8px;
+    border:1px solid var(--border);
+    font-size:14px;
+    background:#fff;
+}
+
+input:focus, textarea:focus{
+    outline:none;
+    border-color:var(--primary);
+    box-shadow:0 0 0 3px rgba(37,99,235,.15);
+}
+
+textarea{
+    min-height:110px;
+    resize:vertical;
+}
+
+/* ================= BUTTON ================= */
+.actions{
+    margin-top:30px;
+    display:flex;
+    justify-content:flex-end;
+}
+
+button{
+    padding:12px 28px;
+    background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+button:hover{
+    opacity:.95;
+}
+img{padding-top:20px;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<form method="post"enctype='multipart/form-data'>
+{% csrf_token %}
+<div class="card">
+
+    <div class="card">
+
+    <!-- HEADER -->
+    <div class="card-header">
+        <div class="icon-box">
+            <i class="fa-solid fa-pen-to-square"></i>
+        </div>
+        <div>
+            <h2>Edit Event</h2>
+            <p>Update event information carefully</p>
+        </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="form-grid">
+
+        <div>
+            <label>Event Name</label>
+            <input type="text" name="Eventname"
+                   value="{{ event.Eventname }}"
+                   required>
+        </div>
+
+        <div>
+            <label>Event Date</label>
+            <input type="date" name="Date"
+                   value="{{ event.Date|date:'Y-m-d' }}"
+                   required>
+        </div>
+
+        <div>
+            <label>Event Time</label>
+            <input type="time" name="Time"
+                    value="{{ event.Time|time:'H:i' }}"
+                   required>
+        </div>
+
+        <div>
+            <label>Place</label>
+            <input type="text" name="place"
+                   value="{{ event.place }}"
+                   required>
+        </div>
+
+        <div class="full">
+            <label>Event Description</label>
+            <textarea name="Description" required>{{ event.Description }}</textarea>
+        </div>
+
+        <div>
+            <label>Image</label>
+            <input type="file" name="image"      
+                   required>
+            <img src="{{ event.image.url }}" alt="Description of the image" height="150" width="150">
+        </div>
+
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="actions">
+        <button type="submit" name="update_event">
+            <i class="fa-solid fa-check"></i>
+            Save Changes
+        </button>
+    </div>
+
+</div>
+
+</form>
+</div>
+
+</body>
+</html>
